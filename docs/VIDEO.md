@@ -270,7 +270,7 @@ En pantalla: Android Studio. Cada uno comparte su pantalla unos 45 segundos. Dej
 
 - El dominio es Kotlin puro, sin Android: por eso se testea sin emulador.
 - Más de 100 tests: ganancia, distancia, limpieza del recorrido, sincronización con envíos parciales y duplicados, y los ViewModels.
-- Correr los tests en vivo: en la pestaña *Terminal* de Android Studio, `./gradlew test` (en Windows, `gradlew test`). Correrlos una vez antes de la llamada para que la segunda tarde menos. Mostrar **BUILD SUCCESSFUL**.
+- Correr los tests en vivo: en la pestaña *Terminal* de Android Studio, `./gradlew test` (en Windows, `.\gradlew test`). Correrlos una vez antes de la llamada para que la segunda tarde menos. Mostrar **BUILD SUCCESSFUL**.
 
 ### Bloque 7 · Devolución, límites, IA y cierre (9:00–10:00) · Tobías, y cierran los tres
 
