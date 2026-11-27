@@ -42,8 +42,8 @@ Cada paso sigue el formato **Problema → Escenario → Acción → Respuesta �
 
 ### 5. Sin conexión (2 min)
 
-- **Acción:** cortar la API (Ctrl + C) y finalizar el viaje con la foto final.
-- **Respuesta:** aviso "Sin conexión" arriba; el viaje se guarda y en Historial queda "Sin enviar", con "Esperando conexión". Levantar la API: el viaje se envía solo.
+- **Acción:** activar el modo avión del emulador y finalizar el viaje con la foto final.
+- **Respuesta:** aviso "Sin conexión" arriba; el viaje se guarda y en Historial queda "Sin enviar", con "Esperando conexión". Desactivar el modo avión: el viaje se envía solo. (Si en vez de eso se corta la API con Ctrl + C, no aparece el aviso, porque el teléfono sí tiene red: Historial muestra "Reintentando".)
 - **Valor:** Offline First. Room es la fuente de verdad y WorkManager envía cuando puede, aunque la app esté cerrada.
 
 ### 6. Envíos parciales y aprobación (2 min)
