@@ -198,22 +198,35 @@ Es la parte B del clip 2. Si quedó corta, grabar otro viaje igual, solo la part
 
 | Tiempo | Bloque | Quién | En pantalla |
 | --- | --- | --- | --- |
-| 0:00–0:45 | 1. Problema y propuesta | Tobías | Logo y las tres caras |
-| 0:45–1:45 | 2. Diseño y experiencia | Matías | Figma |
+| 0:00–1:00 | 1. Speech de venta | Los tres | Caras, logo y tomas de la app |
+| 1:00–1:45 | 2. Diseño y experiencia | Matías | Figma |
 | 1:45–3:15 | 3. Demo: iniciar un viaje | Matías | Clips 1 y 2 |
 | 3:15–4:30 | 4. Demo: sensores y verificación | Lucas | Clips 3 y 4 |
 | 4:30–6:45 | 5. Demo: offline, envíos y ganancias | Tobías | Clips 5, 6 y 7 |
 | 6:45–9:00 | 6. Código y calidad | Los tres | Android Studio |
 | 9:00–10:00 | 7. Devolución, límites, IA y cierre | Tobías, y cierran los tres | README |
 
-### Bloque 1 · Problema y propuesta (0:00–0:45) · Tobías
+### Bloque 1 · Speech de venta (0:00–1:00) · Los tres
 
-- "Somos Tobías, Matías y Lucas, y esto es Rodando."
-- Problema: muchos conductores del AMBA hacen los mismos recorridos todos los días y el auto no les deja nada. Las marcas quieren visibilidad en la calle, pero no saben si los autos circulan de verdad.
-- Propuesta: el conductor lleva un vinilo con publicidad, registra cada viaje con foto y GPS desde la app, y cobra un fijo mensual más un monto por kilómetro.
-- "La app tiene que funcionar donde maneja la gente: con mala señal. Por eso todo funciona sin conexión."
+El profesor pidió que el video arranque como una presentación de venta. Cada uno dice una parte mirando a cámara, con energía y sin leer. Es el único bloque que conviene ensayar varias veces.
 
-### Bloque 2 · Diseño y experiencia (0:45–1:45) · Matías
+**Tobías · el gancho (15 s)**
+
+> "¿Cuántas veces por semana hacés el mismo recorrido? Al laburo, a la facultad, a buscar a los chicos. Son kilómetros que hoy no te dejan nada. Con Rodando, esos mismos kilómetros te pagan."
+
+**Matías · para el conductor (20 s)**
+
+> "Te ponemos un vinilo con publicidad en el auto y vos manejás como siempre. La app registra cada viaje con una foto del vinilo y el GPS, aunque no tengas señal. Con el vinilo parcial cobrás $50.000 fijos por mes y $50 por kilómetro: hasta $125.000 por mes, sin dar vueltas de más."
+
+**Lucas · para la marca (20 s)**
+
+> "Y si sos una marca: tu publicidad circula todos los días por el AMBA, y cada viaje llega verificado con fotos y recorrido. Pagás por kilómetros que existieron, no por promesas."
+
+**Los tres · cierre (5 s)**
+
+> "Somos Tobías, Matías y Lucas. Esto es Rodando: ganá rodando."
+
+### Bloque 2 · Diseño y experiencia (1:00–1:45) · Matías
 
 En pantalla: Figma, de los wireframes a la propuesta visual.
 
@@ -278,6 +291,7 @@ En pantalla: README, sección "Limitaciones conocidas".
 
 - Por la devolución de la preentrega: separamos "enviado" de "aprobado", cada viaje guarda su tarifa, sacamos el mínimo de km y probamos pérdida de GPS, interrupciones y envíos parciales.
 - Limitaciones: la API es simulada, la verificación no es una prueba total, y el alta del conductor y el cambio de vinilo quedaron diseñados pero no implementados.
+- Próximo paso: hoy verificamos con un QR porque se lee en el teléfono sin conexión y casi no falla. Para la próxima versión queremos un modelo de visión (TensorFlow Lite, también en el teléfono) que reconozca el diseño del vinilo sobre el auto, sin QR. Igual vamos a seguir combinándolo con el GPS y la revisión del equipo.
 - Uso de IA: usamos Claude como asistente para código y documentos, y lo declaramos en cada PR. Las decisiones de negocio y de alcance fueron nuestras, y probamos todo en el emulador.
 - Cierre, cada uno una frase: qué aprendió o qué le sumaría a la próxima versión.
 

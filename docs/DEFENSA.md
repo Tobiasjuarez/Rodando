@@ -100,6 +100,8 @@ Cada paso sigue el formato **Problema → Escenario → Acción → Respuesta �
 
 **¿Cómo verifican el vinilo?** ML Kit busca en la foto el QR del vinilo y lo compara con el código esperado, en el teléfono y sin conexión. 3 intentos; después, en revisión o reporte de vinilo dañado. *Mirar:* `VerificadorMlKit.kt`, `VerificarFotoUseCase.kt`.
 
+**¿Por qué un QR y no reconocer la publicidad con machine learning?** El QR se lee en el teléfono, sin conexión, y casi no falla, así que para la v1 era lo más confiable. El siguiente paso es un modelo de visión propio (TensorFlow Lite o un modelo personalizado de ML Kit) entrenado con fotos de los vinilos puestos en autos, que reconozca el diseño sin QR. Igual no reemplaza al GPS ni a la revisión del equipo: ninguna foto sola prueba que el vinilo siguió puesto todo el viaje.
+
 **¿Eso prueba que el auto circuló con el vinilo?** No del todo, y lo decimos: prueba que el vinilo estaba en la foto al principio y al final. Por eso el equipo aprueba cada viaje mirando las fotos, y Ganancias separa lo confirmado de lo estimado.
 
 **¿Qué permisos piden y cuándo?** Red local (Android 17) al tocar Ingresar, ubicación y notificaciones al iniciar el primer viaje, y cámara al abrir la foto. Se piden en el momento en que hacen falta, no al abrir la app. *Mirar:* `data/sensors/Permisos.kt`, `AndroidManifest.xml`.
