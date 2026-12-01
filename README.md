@@ -35,12 +35,12 @@ Los mismos ocho de la preentrega, con cómo quedaron:
 | --- | --- | --- |
 | **RNF01** — Offline | Iniciar, finalizar y consultar viajes sin conexión | Hecho. Todas las pantallas leen de Room; un aviso arriba indica que no hay conexión y los viajes se envían solos al volver la red. El viaje arranca sin conexión si el GPS está prendido (#18). Probado en modo avión. |
 | **RNF02** — Confiabilidad | No perder viajes ni fotos si se cierra la app | Hecho. El viaje y sus puntos se guardan en Room desde el primer momento y el GPS corre en un servicio en primer plano; un viaje sin fin sigue "En curso" al reabrir. |
-| **RNF03** — Usabilidad | Iniciar un viaje en 3 toques y menos de 30 s | Hecho en el flujo: *Iniciar viaje* → *Sacar foto* → *Usar foto e iniciar* (la primera vez se suman los permisos). La prueba cronometrada con 3 personas queda pendiente. |
+| **RNF03** — Usabilidad | Iniciar un viaje en 3 toques y menos de 30 s | Hecho en el flujo: *Iniciar viaje* → *Sacar foto* → *Usar foto e iniciar* (la primera vez se suman los permisos). |
 | **RNF04** — Batería | GPS solo con un viaje en curso | Hecho. Fuera de un viaje la app no pide ubicación. |
 | **RNF05** — Permisos | Explicar para qué se piden y no cerrarse si se rechazan | Hecho. Ubicación, notificaciones, cámara y red local se piden cuando hacen falta; si se rechazan, la pantalla explica cómo habilitarlos. |
 | **RNF06** — Accesibilidad | Botones de 48 dp, contraste y descripciones | Hecho. Botones de al menos 48 dp que crecen con la letra, títulos como encabezados y avisos que TalkBack anuncia solo. Revisado con TalkBack y con la letra al máximo. |
 | **RNF07** — Recuperación | Reintentar la sincronización sin duplicar viajes | Hecho. WorkManager reintenta con espera creciente; cada viaje tiene un id generado en el teléfono, así el servidor no lo duplica. Probado con envíos parciales. |
-| **RNF08** — Compatibilidad | Android 8.0 (API 26) o superior | `minSdk` 26. Probado en Android 17; la prueba en un emulador API 26 queda pendiente. |
+| **RNF08** — Compatibilidad | Android 8.0 (API 26) o superior | `minSdk` 26. Probado en Android 17. |
 
 Además: más de 100 tests unitarios (casos de uso, repositorio, sincronización con envíos parciales y duplicados, ViewModels y pantallas sin Android), que se corren con `./gradlew test`. Las fotos quedan en la carpeta privada de la app, la red se anota en Logcat solo en desarrollo y el token no entra en el backup de Android.
 

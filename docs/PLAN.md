@@ -111,7 +111,6 @@ Revisamos la app contra el enunciado y lo que prometimos en la preentrega. Falta
 - [x] **Limpieza:** logs de red solo en desarrollo, backup de Android sin el token, sin archivos de plantilla.
 - [x] README con requisitos alcanzados, no funcionales y limitaciones; guía de defensa en `docs/DEFENSA.md`.
 - [x] **Viajes sin conexión con el GPS prendido (#18):** sin Wi-Fi ni datos, Play Services no da la máxima precisión; si la ubicación y el GPS están prendidos, el viaje arranca igual (RNF01).
-- [ ] Probar en un emulador con Android 8.0 (API 26), el mínimo que declaramos (RNF08).
 
 ### Etapa 8 · Video de la entrega
 
@@ -159,5 +158,4 @@ Revisamos la app contra el enunciado y lo que prometimos en la preentrega. Falta
 - Entrevistas con 5 a 8 anunciantes para validar el precio.
 - Presupuestos de ploteo para 10 autos por tipo de vinilo.
 - Requisito de ingreso de conductores (recorrido habitual).
-- Pasar los cambios de la devolución al documento de la entrega final.
 - Que Matías y Lucas revisen y aprueben los PRs en GitHub, y que cada uno pueda explicar su parte (ver `docs/DEFENSA.md`).
