@@ -131,6 +131,18 @@ Otra forma: en la configuración del emulador (*Device Manager → Edit → Adva
 - **Aprobación:** aprobar un viaje en la página y tocar *Actualizar*: pasa a "Aprobado" y suma a lo confirmado en Ganancias.
 - **Vinilo dañado:** después de 3 fotos sin verificar, *Reportar vinilo dañado* manda la última foto al equipo; aparece abajo en la página, en "Vinilos reportados".
 
+## Decisiones relevantes
+
+El detalle y el porqué de cada una están en [`docs/PLAN.md`](docs/PLAN.md#decisiones-importantes).
+
+- **Room como fuente de verdad (Offline First):** el conductor maneja con mala señal; nada se pierde y todo se ve sin conexión.
+- **Id del viaje generado en el teléfono:** un envío que se reintenta no se duplica en el servidor.
+- **GPS en un servicio en primer plano:** Android corta la ubicación de las apps en segundo plano; con el servicio el recorrido sigue con la pantalla bloqueada.
+- **QR en el vinilo verificado con ML Kit:** funciona sin conexión; su límite se cubre con la aprobación del equipo.
+- **"Enviado" y "aprobado" separados, y ganancia confirmada y estimada:** cambio por la devolución de la preentrega.
+- **Fijo por días con viajes, sin mínimo de km:** premia la constancia y no incentiva recorridos de más.
+- **API simulada en Node sin dependencias:** corre igual en Mac y Windows y permite mostrar aprobación, falta de conexión y envíos parciales.
+
 ## Limitaciones conocidas
 
 Lo que sabemos que la v1 no resuelve, y por qué:
