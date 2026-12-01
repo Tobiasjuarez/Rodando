@@ -161,7 +161,7 @@ Lo que sabemos que la v1 no resuelve, y por qué:
 - **Ramas:** `main` siempre compila. Cada tarea va en su rama: `feature/rf01-iniciar-viaje`, `fix/<problema>`, `docs/<tema>`.
 - **Commits:** chicos y frecuentes, con prefijo: `feat:`, `fix:`, `docs:`, `test:`, `refactor:`, `chore:`.
 - **Pull requests:** al menos un compañero revisa antes de mergear. La descripción indica qué requisito cubre y cómo se probó.
-- **Tareas:** GitHub Issues + Projects (Por hacer / En curso / Hecho).
+- **Seguimiento:** etapas, PRs y pendientes en [`docs/PLAN.md`](docs/PLAN.md).
 
 ## Documentación
 
