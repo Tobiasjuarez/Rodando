@@ -19,3 +19,6 @@ local.properties
 # API simulada: datos y fotos que genera al usarla
 /api-mock/datos.json
 /api-mock/fotos/
+
+# Clips del video de la entrega (pesados, no van a git)
+docs/video/

@@ -19,7 +19,9 @@ Este documento cuenta cómo se construyó la app, etapa por etapa, qué decision
 | 4d | Verificación del vinilo con ML Kit (QR, 3 intentos, en revisión) | #13 | Hecha |
 | 5 | API simulada, login y envío de viajes con WorkManager | #14 | Hecha |
 | 6 | Calidad: estados sin conexión, accesibilidad, tests, migraciones | #15, #16 | Hecha |
-| 7 | Entrega final: vinilo dañado, sesión vencida, estado de envío, README y defensa | — | En curso |
+| 7 | Entrega final: vinilo dañado, sesión vencida, estado de envío, README y defensa | #17 | Hecha |
+| — | Viajes sin conexión con el GPS prendido | #18 | Hecha |
+| 8 | Video de la entrega: guion, clips, narración y documentación final | — | Hecha |
 
 ## Forma de trabajo
 
@@ -98,7 +100,7 @@ El profesor observó que reconocer el código no prueba que el auto circuló con
 - [x] Migraciones de Room: el esquema de cada versión se exporta a `app/schemas/` y desde la versión 5 un cambio de base necesita una migración (`data/local/Migraciones.kt`) en lugar de borrar los datos.
 - [x] Revisión con TalkBack y con la letra al máximo en el emulador: los títulos se anuncian como encabezados y el contenido de Inicio se desplaza sin cortarse.
 
-### Etapa 7 · Entrega final (rama `feature/entrega-final`)
+### Etapa 7 · Entrega final (#17, #18)
 
 Revisamos la app contra el enunciado y lo que prometimos en la preentrega. Faltaba:
 
@@ -108,8 +110,14 @@ Revisamos la app contra el enunciado y lo que prometimos en la preentrega. Falta
 - [x] **Reportar vinilo dañado (RF01):** después de 3 fotos sin verificar, el conductor manda la última foto al equipo. La API lo guarda (`POST /reportes`, sin duplicar por id) y la página del equipo lo lista.
 - [x] **Limpieza:** logs de red solo en desarrollo, backup de Android sin el token, sin archivos de plantilla.
 - [x] README con requisitos alcanzados, no funcionales y limitaciones; guía de defensa en `docs/DEFENSA.md`.
-- [ ] Probar en un emulador con Android 8.0 (API 26), el mínimo que declaramos.
-- [ ] Ensayar la demo con el guion de `docs/DEFENSA.md`.
+- [x] **Viajes sin conexión con el GPS prendido (#18):** sin Wi-Fi ni datos, Play Services no da la máxima precisión; si la ubicación y el GPS están prendidos, el viaje arranca igual (RNF01).
+- [ ] Probar en un emulador con Android 8.0 (API 26), el mínimo que declaramos (RNF08).
+
+### Etapa 8 · Video de la entrega
+
+- [x] Clips de la demo grabados por el equipo y guion en `docs/VIDEO.md`, con speech de venta al principio (pedido del profesor).
+- [x] Narración de los tres en `docs/VOCES.md`, sincronizada con lo que se ve en pantalla.
+- [x] Video final de unos 9 minutos.
 
 ## Decisiones importantes
 

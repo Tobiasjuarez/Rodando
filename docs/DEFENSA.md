@@ -42,8 +42,8 @@ Cada paso sigue el formato **Problema → Escenario → Acción → Respuesta �
 
 ### 5. Sin conexión (2 min)
 
-- **Acción:** cortar la API (Ctrl + C) y finalizar el viaje con la foto final.
-- **Respuesta:** aviso "Sin conexión" arriba; el viaje se guarda y en Historial queda "Sin enviar", con "Esperando conexión". Levantar la API: el viaje se envía solo.
+- **Acción:** activar el modo avión del emulador y finalizar el viaje con la foto final.
+- **Respuesta:** aviso "Sin conexión" arriba; el viaje se guarda y en Historial queda "Sin enviar", con "Esperando conexión". Desactivar el modo avión: el viaje se envía solo. (Si en vez de eso se corta la API con Ctrl + C, no aparece el aviso, porque el teléfono sí tiene red: Historial muestra "Reintentando".)
 - **Valor:** Offline First. Room es la fuente de verdad y WorkManager envía cuando puede, aunque la app esté cerrada.
 
 ### 6. Envíos parciales y aprobación (2 min)
@@ -99,6 +99,8 @@ Cada paso sigue el formato **Problema → Escenario → Acción → Respuesta �
 **¿Cómo limpian el recorrido?** Se descartan posiciones con más de 50 m de error, las anteriores al inicio del viaje y los saltos de más de 200 km/h. La distancia se calcula sobre lo que queda. *Mirar:* `LimpiarRecorridoUseCase.kt`, `CalcularDistanciaUseCase.kt`.
 
 **¿Cómo verifican el vinilo?** ML Kit busca en la foto el QR del vinilo y lo compara con el código esperado, en el teléfono y sin conexión. 3 intentos; después, en revisión o reporte de vinilo dañado. *Mirar:* `VerificadorMlKit.kt`, `VerificarFotoUseCase.kt`.
+
+**¿Por qué un QR y no reconocer la publicidad con machine learning?** El QR se lee en el teléfono, sin conexión, y casi no falla, así que para la v1 era lo más confiable. El siguiente paso es un modelo de visión propio (TensorFlow Lite o un modelo personalizado de ML Kit) entrenado con fotos de los vinilos puestos en autos, que reconozca el diseño sin QR. Igual no reemplaza al GPS ni a la revisión del equipo: ninguna foto sola prueba que el vinilo siguió puesto todo el viaje.
 
 **¿Eso prueba que el auto circuló con el vinilo?** No del todo, y lo decimos: prueba que el vinilo estaba en la foto al principio y al final. Por eso el equipo aprueba cada viaje mirando las fotos, y Ganancias separa lo confirmado de lo estimado.
 
