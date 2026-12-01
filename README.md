@@ -29,12 +29,20 @@ Además: login contra la API simulada (si el servidor rechaza la sesión, vuelve
 
 ### Requisitos no funcionales
 
-- **Offline First:** todas las pantallas leen de Room. Sin conexión se puede iniciar, finalizar y consultar viajes; un aviso arriba lo indica y los viajes se envían solos al volver la red.
-- **Envíos confiables:** cada viaje tiene un id generado en el teléfono, así un reintento no lo duplica. Si fallan algunos, se envían los demás (envíos parciales).
-- **Accesibilidad:** títulos marcados como encabezados para TalkBack, avisos que TalkBack anuncia solo, botones de al menos 48 dp que crecen con la letra grande. Revisado con TalkBack y con la letra al máximo.
-- **Compatibilidad:** Android 8.0 (API 26) en adelante, probado en Android 17.
-- **Batería y privacidad:** el GPS solo corre durante un viaje, con notificación fija. Las fotos quedan en la carpeta privada de la app. La red se anota en Logcat solo en desarrollo y el token no entra en el backup de Android.
-- **Tests:** más de 100 tests unitarios (casos de uso, repositorio, sincronización, ViewModels y pantallas sin Android). `./gradlew test`.
+Los mismos ocho de la preentrega, con cómo quedaron:
+
+| RNF | Qué pide | Cómo quedó |
+| --- | --- | --- |
+| **RNF01** — Offline | Iniciar, finalizar y consultar viajes sin conexión | Hecho. Todas las pantallas leen de Room; un aviso arriba indica que no hay conexión y los viajes se envían solos al volver la red. El viaje arranca sin conexión si el GPS está prendido (#18). Probado en modo avión. |
+| **RNF02** — Confiabilidad | No perder viajes ni fotos si se cierra la app | Hecho. El viaje y sus puntos se guardan en Room desde el primer momento y el GPS corre en un servicio en primer plano; un viaje sin fin sigue "En curso" al reabrir. |
+| **RNF03** — Usabilidad | Iniciar un viaje en 3 toques y menos de 30 s | Hecho en el flujo: *Iniciar viaje* → *Sacar foto* → *Usar foto e iniciar* (la primera vez se suman los permisos). La prueba cronometrada con 3 personas queda pendiente. |
+| **RNF04** — Batería | GPS solo con un viaje en curso | Hecho. Fuera de un viaje la app no pide ubicación. |
+| **RNF05** — Permisos | Explicar para qué se piden y no cerrarse si se rechazan | Hecho. Ubicación, notificaciones, cámara y red local se piden cuando hacen falta; si se rechazan, la pantalla explica cómo habilitarlos. |
+| **RNF06** — Accesibilidad | Botones de 48 dp, contraste y descripciones | Hecho. Botones de al menos 48 dp que crecen con la letra, títulos como encabezados y avisos que TalkBack anuncia solo. Revisado con TalkBack y con la letra al máximo. |
+| **RNF07** — Recuperación | Reintentar la sincronización sin duplicar viajes | Hecho. WorkManager reintenta con espera creciente; cada viaje tiene un id generado en el teléfono, así el servidor no lo duplica. Probado con envíos parciales. |
+| **RNF08** — Compatibilidad | Android 8.0 (API 26) o superior | `minSdk` 26. Probado en Android 17; la prueba en un emulador API 26 queda pendiente. |
+
+Además: más de 100 tests unitarios (casos de uso, repositorio, sincronización con envíos parciales y duplicados, ViewModels y pantallas sin Android), que se corren con `./gradlew test`. Las fotos quedan en la carpeta privada de la app, la red se anota en Logcat solo en desarrollo y el token no entra en el backup de Android.
 
 ### Estados de un viaje
 
@@ -52,8 +60,6 @@ Un viaje enviado puede seguir sin aprobar. Cada viaje guarda la tarifa por km vi
 ## Tecnologías
 
 Kotlin · Jetpack Compose + Material 3 · ViewModel + Coroutines + StateFlow · Navigation Compose · Room · DataStore · Retrofit · WorkManager · Fused Location · CameraX · ML Kit · osmdroid · JUnit.
-
-Las dependencias se agregan a medida que se implementa cada requisito.
 
 ## Arquitectura
 
@@ -129,7 +135,7 @@ Otra forma: en la configuración del emulador (*Device Manager → Edit → Adva
 
 Lo que sabemos que la v1 no resuelve, y por qué:
 
-- **La verificación no es una prueba total.** Reconocer el QR muestra que el vinilo estaba en la foto, no que siguió puesto todo el viaje. Por eso el viaje queda "Por aprobar" hasta que el equipo mira las fotos, y lo confirmado en Ganancias son solo los aprobados.
+- **La verificación no es una prueba total.** Reconocer el QR muestra que el vinilo estaba en la foto, no que siguió puesto todo el viaje. Por eso el viaje queda "Por aprobar" hasta que el equipo mira las fotos, y lo confirmado en Ganancias son solo los aprobados. El próximo paso sería un modelo de visión en el teléfono que reconozca el diseño del vinilo sin QR, siempre junto al GPS y la revisión del equipo.
 - **La API es simulada.** `api-mock/server.js` hace de servidor de la empresa en la computadora, con un solo conductor de ejemplo y sin registro de cuentas. El token no vence por tiempo; si se reinicia la API con datos nuevos, la app vuelve al login.
 - **Diseñado pero no implementado en la v1:** alta del conductor con turno de instalación del vinilo y cambio de vinilo (el reporte de vinilo dañado avisa al equipo, pero la coordinación sigue por fuera de la app).
 - **Ubicación de la foto:** la foto no guarda sus propias coordenadas; se usa el primer y el último punto del recorrido.
@@ -149,4 +155,5 @@ Lo que sabemos que la v1 no resuelve, y por qué:
 
 - Plan de desarrollo con todas las etapas, decisiones y pendientes: [`docs/PLAN.md`](docs/PLAN.md).
 - Guía para la demo y la defensa: [`docs/DEFENSA.md`](docs/DEFENSA.md).
+- Video de la entrega final (9 minutos, con speech de venta y demo): guion en [`docs/VIDEO.md`](docs/VIDEO.md) y narración en [`docs/VOCES.md`](docs/VOCES.md).
 - Preentrega, diagramas y diseño en Figma: ver [`docs/`](docs/).

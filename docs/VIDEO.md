@@ -1,6 +1,8 @@
 # Video de la entrega final: guion y paso a paso
 
-Video de 10 minutos donde aparecemos los tres. Este documento tiene todo lo necesario para hacerlo sin conocer la app:
+Video de 10 minutos como máximo. Este documento tiene todo lo necesario para hacerlo sin conocer la app.
+
+> **Cómo quedó al final:** los clips de la demo se grabaron siguiendo las secciones 1 a 4, y en lugar de la videollamada con cámaras cada uno grabó su narración por separado con el guion de [`VOCES.md`](VOCES.md). La narración se sincronizó con lo que se ve en pantalla y se sumó música de fondo. Las secciones 5 y 6 quedan como referencia.
 
 1. [Preparar la compu](#1-preparar-la-compu-una-sola-vez) (una sola vez)
 2. [Antes de cada grabación](#2-antes-de-cada-grabación)
